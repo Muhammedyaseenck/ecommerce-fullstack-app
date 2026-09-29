@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from rest_framework import serializers
 
-from .models import Cart, CartItem, Product
+from .models import Cart, CartItem, Order, OrderItem, Product
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -55,3 +55,33 @@ class AddToCartSerializer(serializers.Serializer):
         if not Product.objects.filter(pk=value).exists():
             raise serializers.ValidationError("Product not found.")
         return value
+
+
+class OrderItemSerializer(serializers.ModelSerializer):
+    product_name = serializers.CharField(source="product.name", read_only=True)
+    product_id = serializers.IntegerField(source="product.id", read_only=True)
+    image_url = serializers.CharField(source="product.image_url", read_only=True)
+    subtotal = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OrderItem
+        fields = [
+            "id",
+            "product_id",
+            "product_name",
+            "image_url",
+            "quantity",
+            "price",
+            "subtotal",
+        ]
+
+    def get_subtotal(self, obj):
+        return obj.price * obj.quantity
+
+
+class OrderSerializer(serializers.ModelSerializer):
+    items = OrderItemSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Order
+        fields = ["id", "status", "total_price", "created_at", "items"]
