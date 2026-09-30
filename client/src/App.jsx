@@ -1,9 +1,15 @@
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
 function App() {
   return (
-    <div>
-      <h1>E-Commerce App</h1>
-      <p>React client is connected.</p>
-    </div>
+    <>
+      <Navbar />
+      <main className="container">
+        <h1>Page content goes here</h1>
+      </main>
+      <Footer />
+    </>
   );
 }
 

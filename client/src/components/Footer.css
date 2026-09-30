@@ -1,0 +1,18 @@
+.footer {
+  background: var(--gray-bg);
+  margin-top: 80px;
+  padding: 40px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--gray-text);
+}
+
+.footer-inner .logo {
+  color: var(--black);
+}
