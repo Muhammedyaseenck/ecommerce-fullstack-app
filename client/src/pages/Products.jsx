@@ -1,0 +1,49 @@
+import { useEffect, useState } from "react";
+import api from "../api/axios";
+import ProductCard from "../components/ProductCard";
+
+function Products() {
+  const [products, setProducts] = useState([]);
+  const [category, setCategory] = useState("All");
+  const [sort, setSort] = useState("none");
+
+  useEffect(() => {
+    api.get("/products").then((r) => setProducts(r.data.results ?? r.data));
+  }, []);
+
+  const categories = ["All", ...new Set(products.map((p) => p.category).filter(Boolean))];
+  let shown = products.filter((p) => category === "All" || p.category === category);
+  if (sort === "low") shown = [...shown].sort((a, b) => a.price - b.price);
+  if (sort === "high") shown = [...shown].sort((a, b) => b.price - a.price);
+
+  return (
+    <>
+      <div className="list-head">
+        <h1>Shop</h1>
+        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="none">Sort by: Default</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+      <div className="chips">
+        {categories.map((c) => (
+          <button
+            key={c}
+            className={c === category ? "chip active" : "chip"}
+            onClick={() => setCategory(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      <div className="grid">
+        {shown.map((p) => (
+          <ProductCard key={p.id} p={p} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default Products;
