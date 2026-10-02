@@ -1,18 +1,48 @@
 .footer {
   background: var(--gray-bg);
-  margin-top: 80px;
-  padding: 40px 0;
+  margin-top: 140px;
+  padding-bottom: 32px;
 }
 
-.footer-inner {
+.newsletter {
+  position: relative;
+  top: -70px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-card);
+  padding: 40px 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  color: var(--gray-text);
+  gap: 24px;
+  margin-bottom: -30px;
 }
+.newsletter h2 { font-size: 32px; max-width: 480px; }
+.newsletter form { display: flex; flex-direction: column; gap: 12px; min-width: 300px; }
+.newsletter input {
+  padding: 14px 20px; border: none; border-radius: var(--radius-pill); font: inherit;
+}
+.btn-white {
+  padding: 14px 20px; border: none; border-radius: var(--radius-pill);
+  background: var(--white); color: var(--black); font: inherit; font-weight: 500; cursor: pointer;
+}
+.thanks { width: 100%; text-align: right; }
 
-.footer-inner .logo {
-  color: var(--black);
+.footer-cols {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 32px;
+  padding: 24px 0 40px;
+  border-bottom: 1px solid var(--gray-border);
+}
+.footer-brand p { color: var(--gray-text); margin-top: 16px; max-width: 260px; font-size: 14px; }
+.footer-cols h4 { text-transform: uppercase; letter-spacing: 2px; font-size: 14px; margin-bottom: 16px; }
+.footer-cols ul { list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--gray-text); font-size: 14px; }
+.copyright { color: var(--gray-text); font-size: 14px; padding-top: 24px; }
+
+@media (max-width: 800px) {
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .newsletter { padding: 28px 24px; }
 }
