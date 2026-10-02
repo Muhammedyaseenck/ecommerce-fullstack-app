@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import api from "../api/axios";
 import { logout } from "../store/authSlice";
@@ -7,7 +7,8 @@ import "./Navbar.css";
 
 function Navbar() {
   const [showBanner, setShowBanner] = useState(true);
-  const [q, setQ] = useState("");
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get("q") || "");
   const [categories, setCategories] = useState([]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -15,6 +16,10 @@ function Navbar() {
   const count = useSelector((s) =>
     s.cart.items.reduce((n, i) => n + i.quantity, 0)
   );
+
+  useEffect(() => {
+    setQ(params.get("q") || "");
+  }, [params]);
 
   useEffect(() => {
     api.get("/products").then((r) => {
@@ -54,6 +59,7 @@ function Navbar() {
               ))}
             </div>
           </li>
+          {user && <li><Link to="/orders">My Orders</Link></li>}
         </ul>
         <form className="search" onSubmit={search}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
