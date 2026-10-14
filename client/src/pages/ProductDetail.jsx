@@ -20,11 +20,19 @@ function ProductDetail() {
 
   if (!p) return <p>Loading...</p>;
 
+  const needLogin = () =>
+    navigate("/login", { state: { from: `/products/${id}` } });
+
   const add = async () => {
-    if (!access) return navigate("/login", { state: { from: `/products/${id}` } });
+    if (!access) return needLogin();
     const res = await dispatch(addToCart({ product_id: p.id, quantity: qty }));
-    if (!res.error) setMsg("Added to cart!");
-    else setMsg("");
+    setMsg(res.error ? "" : "Added to cart!");
+  };
+
+  const buyNow = async () => {
+    if (!access) return needLogin();
+    const res = await dispatch(addToCart({ product_id: p.id, quantity: qty }));
+    if (!res.error) navigate("/checkout");
   };
 
   return (
@@ -47,6 +55,11 @@ function ProductDetail() {
           </div>
           <button className="btn grow" disabled={p.stock < 1} onClick={add}>
             Add to Cart
+          </button>
+        </div>
+        <div className="buy-row">
+          <button className="btn btn-outline grow" disabled={p.stock < 1} onClick={buyNow}>
+            Buy Now
           </button>
         </div>
         {msg && <p className="ok-text">{msg}</p>}

@@ -31,9 +31,6 @@ function Home() {
             <div><b>Free</b><span>Easy checkout</span></div>
           </div>
         </div>
-        <div className="hero2-img">
-          <img src="/hero-models.png" alt="" onError={(e) => (e.target.style.display = "none")} />
-        </div>
       </section>
 
       <div className="brand-strip">
